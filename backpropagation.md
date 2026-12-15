@@ -4,7 +4,7 @@
 
 ---
 
-## 1. The algorithm
+## 1. The algorithm 
 
 1. **Forward pass:** compute each layer's output and the loss. **Cache** the intermediate values.
 2. **Start at the loss:** compute `dL/dŷ`.
