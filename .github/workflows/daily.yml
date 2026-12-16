@@ -3,8 +3,8 @@ name: daily
 on:
   schedule:
     # Backup only: the PC task is the main trigger. GitHub starts scheduled
-    # runs 5-10 hours late, so these are set early. A scheduled run that
-    # starts between 00:00 and 12:59 IST is a leftover from the previous
+    # runs 1-16 hours late, so these are set early. A scheduled run that
+    # starts between 00:00 and 08:59 IST is a leftover from the previous
     # day and is skipped, so it cannot take the new day's slot.
     - cron: "30 3 * * *"  # 9:00 AM IST
     - cron: "30 6 * * *"  # 12:00 PM IST
@@ -39,8 +39,8 @@ jobs:
           git config user.name "dev-ghosh"
           git config user.email "175207023+dev-ghosh@users.noreply.github.com"
 
-          if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ "$(TZ=Asia/Kolkata date +%-H)" -lt 13 ]; then
-            echo "stale scheduled run (before 1 PM IST), skipping"
+          if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ "$(TZ=Asia/Kolkata date +%-H)" -lt 9 ]; then
+            echo "stale scheduled run (before 9 AM IST), skipping"
             exit 0
           fi
 
